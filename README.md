@@ -16,9 +16,8 @@ Needs uv and a C++17 compiler. On a Mac, Apple's Clang is enough
 
 - `src/voynich_lab/` the clean package. `simple.py` is the pattern for the next tests.
 - `solvers/` C++ solvers: `hc3` simple substitution, `hinit` table cipher with
-  free splitting, `hsyl` table cipher by syllables, `vb.c` fixed verbose cipher.
-- `legacy/` research scripts, for reference. They expect the old working folder,
-  so port them one by one instead of running them as they are.
+  free splitting, `hsyl` table cipher by syllables.
+- `tools/` helper scripts, such as `score.py` for scoring a decoding.
 - `data/` texts. Ignored by git until each licence is checked.
 
 ## Table cipher by hand (3 tables, Latin control)
