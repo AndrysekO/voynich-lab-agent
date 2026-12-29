@@ -1,5 +1,19 @@
-# Texts have their own licences: do not publish them before checking each one.
-data/
+# Texts have their own licences (see data/README.md). Only the files listed
+# here are free to share; everything else in data/ stays local.
+data/*
+!data/README.md
+!data/simple/
+data/simple/*
+!data/simple/la.train
+!data/simple/text_la
+!data/simple/cs.train
+!data/simple/text_cs
+!data/table/
+data/table/*
+!data/table/la.lm
+!data/table/laF3.tok
+!data/table/laF3.truth
+
 bin/
 .venv/
 __pycache__/
