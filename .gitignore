@@ -1,0 +1,7 @@
+# Texts have their own licences: do not publish them before checking each one.
+data/
+bin/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
