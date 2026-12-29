@@ -25,7 +25,7 @@ Needs uv and a C++17 compiler. On a Mac, Apple's Clang is enough
 
     FREE=1 INIT=1.0 bin/hinit data/table/la.lm data/table/laF3.tok - 1 800000 702 x 2 > out.txt
     tail -1 out.txt | tr -d ' ' > decoded.txt
-    python3 legacy/score.py data/table/laF3.truth decoded.txt
+    python3 tools/score.py data/table/laF3.truth decoded.txt
 
 702 is the random start. This one solves the control (about 96% match); many
 others do not, so a real test runs a batch of starts.
