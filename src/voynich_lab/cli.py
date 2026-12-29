@@ -1,6 +1,7 @@
 import argparse
+import sys
 
-from .simple import LANGUAGES, ControlNotPassed, run_control, run_manuscript
+from .simple import LANGUAGES, ControlNotPassed, MissingInput, run_control, run_manuscript
 
 
 def show(name, r):
@@ -12,9 +13,11 @@ def main():
     p = argparse.ArgumentParser(prog="voynich-lab")
     p.add_argument("language", choices=LANGUAGES)
     lang = p.parse_args().language
-    show("control", run_control(lang))
     try:
+        show("control", run_control(lang))
         for part in "AB":
             show(f"manuscript {part}", run_manuscript(lang, part))
     except ControlNotPassed as e:
         print("UNTESTABLE:", e)
+    except MissingInput as e:
+        sys.exit(f"error: {e}")

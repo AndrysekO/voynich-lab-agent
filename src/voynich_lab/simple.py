@@ -28,7 +28,26 @@ class ControlNotPassed(RuntimeError):
     """The solver failed on a text whose answer is known."""
 
 
+class MissingInput(RuntimeError):
+    """The solver or one of its input files is missing."""
+
+
+def _require(path: Path, fix: str) -> None:
+    if not path.exists():
+        raise MissingInput(f"missing {path.relative_to(ROOT)}\nTo fix it, run: {fix}")
+
+
+def _check_inputs(language: str, text: str) -> None:
+    """Fail with a clear message instead of letting the solver crash on a missing file."""
+    _require(ROOT / "bin" / "hc3", "sh build.sh")
+    _require(DATA / f"{LANGUAGES[language]}.train", "git checkout -- data/simple")
+    fix = ("uv run python tools/prepare_manuscript.py" if text in MANUSCRIPT.values()
+           else "git checkout -- data/simple")
+    _require(DATA / text, fix)
+
+
 def _solve(language: str, text: str, restarts: int, iters: int) -> Result:
+    _check_inputs(language, text)
     out = subprocess.run(
         [str(ROOT / "bin" / "hc3"), str(DATA / f"{LANGUAGES[language]}.train"),
          str(DATA / text), str(restarts), str(iters)],
@@ -47,6 +66,7 @@ def run_control(language: str, restarts: int = 8, iters: int = 200_000) -> Resul
 
 def run_manuscript(language: str, part: str, restarts: int = 8, iters: int = 200_000) -> Result:
     """Solve the manuscript, but only after the same settings pass the control."""
+    _check_inputs(language, MANUSCRIPT[part])  # before spending time on the control
     if not run_control(language, restarts, iters).solved:
         raise ControlNotPassed(f"{language}: control failed, so this is untestable")
     return _solve(language, MANUSCRIPT[part], restarts, iters)
