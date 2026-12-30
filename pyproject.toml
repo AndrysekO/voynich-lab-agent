@@ -3,10 +3,13 @@ name = "voynich-lab"
 version = "0.1.0"
 description = "Testing hypotheses about the Voynich manuscript, with known-key controls first"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "mcp>=2.3.0",
+]
 
 [project.scripts]
 voynich-lab = "voynich_lab.cli:main"
+voynich-lab-mcp = "voynich_lab.server:main"
 
 [dependency-groups]
 dev = ["pytest"]
