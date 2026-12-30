@@ -37,7 +37,10 @@ def run_start(text: str, seed: int) -> Start:
     solver = ROOT / "bin" / "hinit"
     for path in (solver, TABLE / "la.lm", TABLE / f"{text}.tok"):
         if not path.exists():
-            raise MissingInput(f"missing {path.relative_to(ROOT)}")
+            fix = ("sh build.sh" if path == solver
+                   else "uv run python tools/prepare_manuscript.py" if text in MANUSCRIPT.values()
+                   else "git checkout -- data/table")
+            raise MissingInput(f"missing {path.relative_to(ROOT)}\nTo fix it, run: {fix}")
     out = subprocess.run(
         # "-" means no answer file: the solver must never see the solution.
         [str(solver), str(TABLE / "la.lm"), str(TABLE / f"{text}.tok"),
@@ -54,6 +57,11 @@ def run_starts(text: str, count: int, first_seed: int = 701) -> list[Start]:
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
         starts = list(pool.map(lambda s: run_start(text, s), range(first_seed, first_seed + count)))
     return sorted(starts, key=lambda s: s.score, reverse=True)
+
+
+def agreement_pct(starts: list[Start]) -> float:
+    """How much the two best starts agree. Real solutions repeat, noise does not."""
+    return match_pct(starts[0].decoded, starts[1].decoded)
 
 
 def control_solved(start: Start) -> bool:
