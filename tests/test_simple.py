@@ -61,8 +61,8 @@ def test_control_runs_without_manuscript(lab):
 
 
 def test_cli_reports_missing_manuscript_and_exits_1(lab, monkeypatch, capsys):
-    monkeypatch.setattr(cli, "run_control", lambda *a: simple.Result(2.4, 64, "sample"))
-    monkeypatch.setattr(sys, "argv", ["voynich-lab", "latin"])
+    monkeypatch.setattr(simple, "run_control", lambda *a: simple.Result(2.4, 64, "sample"))
+    monkeypatch.setattr(sys, "argv", ["voynich-lab", "simple", "latin"])
     with pytest.raises(SystemExit) as exit_info:
         cli.main()
     message = str(exit_info.value.code)
@@ -72,7 +72,7 @@ def test_cli_reports_missing_manuscript_and_exits_1(lab, monkeypatch, capsys):
 
 def test_cli_reports_missing_solver_and_exits_1(lab, monkeypatch):
     (lab / "bin" / "hc3").unlink()
-    monkeypatch.setattr(sys, "argv", ["voynich-lab", "latin"])
+    monkeypatch.setattr(sys, "argv", ["voynich-lab", "simple", "latin"])
     with pytest.raises(SystemExit) as exit_info:
         cli.main()
     assert "sh build.sh" in str(exit_info.value.code)
